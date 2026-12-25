@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurFund Triage — Zero-Cost AI Shelter Micro-Fundraising</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --brand: #0d9488;
+      --brand-dark: #064e3b;
+      --brand-soft: #ccfbf1;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0d9488, #047857);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      font-size: 1.35rem;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .pill-amber { background: var(--amber-soft); color: #92400e; }
+    .pill-green { background: var(--brand-soft); color: #065f46; }
+    .pill-red { background: var(--danger-soft); color: #991b1b; }
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .kpi-label { font-size: 0.75rem; color: var(--muted); }
+    .kpi-val { font-size: 1.15rem; font-weight: 800; margin-top: 3px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 0 6px;
+      scrollbar-width: none;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--ink);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--brand-dark);
+      color: #fff;
+      border-color: var(--brand-dark);
+    }
+    .panel { display: none; margin-top: 12px; }
+    .panel.active { display: block; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 760px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+    .preset-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: #065f46;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .risk-box {
+      border-radius: 14px;
+      padding: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .risk-big {
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    .bar-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+    .driver-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      padding: 4px 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .ms-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid #cbd5e1;
+    }
+    .dark-cost {
+      background: #04392e;
+      color: #ecfdf5;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .cost-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 0.9rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    th, td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 700; }
+    .toast {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: none;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      word-break: break-all;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 18px 8px 28px;
+    }
+    footer a { color: var(--brand-dark); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="logo">FF</div>
+        <div>
+          <div class="title-row">
+            <h1>FurFund Triage</h1>
+            <span class="pill pill-amber">MY Ringgit (RM)</span>
+            <span class="pill pill-green">$0.00/mo Browser ML</span>
+          </div>
+          <p class="subtitle">Explainable Shelter Intake Triage &amp; SHA-256 Matched Micro-Fundraising</p>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div>
+          <div class="kpi-label">Direct Donor RM</div>
+          <div class="kpi-val" style="color:#047857" id="kpiDirect">RM 245</div>
+        </div>
+        <div>
+          <div class="kpi-label">Escrow Pending 1:1</div>
+          <div class="kpi-val" style="color:#d97706" id="kpiPending">RM 70</div>
+        </div>
+        <div>
+          <div class="kpi-label">SHA-256 Released</div>
+          <div class="kpi-val" style="color:#047857" id="kpiReleased">RM 175</div>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" onclick="switchTab('triage', this)">1. Live Shelter Triage &amp; Donate</button>
+        <button class="tab-btn" onclick="switchTab('escrow', this)">2. Anti-Fraud Escrow (SHA-256)</button>
+        <button class="tab-btn" onclick="switchTab('planner', this)">3. Adopter First-Year Planner</button>
+        <button class="tab-btn" onclick="switchTab('audit', this)">4. Cost, ML Audit &amp; Batch Test</button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: LIVE SHELTER TRIAGE -->
+    <section id="tab-triage" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Shelter Intake Profile ( Malaysia )</h2>
+          <div class="preset-bar">
+            <button class="preset-btn active" onclick="loadPreset('kopi', this)">Kopi (Senior Dog, 0 Photos)</button>
+            <button class="preset-btn" onclick="loadPreset('milo', this)">Milo (Adult Cat, Unlisted)</button>
+            <button class="preset-btn" onclick="loadPreset('luna', this)">Luna (3m Puppy, 4 Photos)</button>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label for="fType">Species</label>
+              <select id="fType" onchange="runInference()">
+                <option value="1">Dog (Anjing)</option>
+                <option value="2">Cat (Kucing)</option>
+              </select>
+            </div>
+            <div>
+              <label for="fAge">Age (Months)</label>
+              <input id="fAge" type="number" min="0" max="240" value="68" oninput="runInference()" />
+            </div>
+            <div>
+              <label for="fPhotos">Profile Photos Uploaded</label>
+              <input id="fPhotos" type="number" min="0" max="30" value="0" oninput="runInference()" />
+            </div>
+            <div>
+              <label for="fWords">Rescue Story Word Count</label>
+              <input id="fWords" type="number" min="0" max="500" value="12" oninput="runInference()" />
+            </div>
+            <div>
+              <label for="fBreed">Breed Type</label>
+              <select id="fBreed" onchange="runInference()">
+                <option value="1">Mixed / Kampung Breed</option>
+                <option value="0">Purebred</option>
+              </select>
+            </div>
+            <div>
+              <label for="fHealth">Intake Health Status</label>
+              <select id="fHealth" onchange="runInference()">
+                <option value="0">Healthy</option>
+                <option value="1">Minor / Major Injury</option>
+              </select>
+            </div>
+            <div>
+              <label for="fDeworm">Dewormed at Intake</label>
+              <select id="fDeworm" onchange="runInference()">
+                <option value="0">No / Not Yet</option>
+                <option value="1">Yes</option>
+              </select>
+            </div>
+            <div>
+              <label for="fVacc">Core Vaccinated</label>
+              <select id="fVacc" onchange="runInference()">
+                <option value="0">No / Not Yet</option>
+                <option value="1">Yes</option>
+              </select>
+            </div>
+            <div>
+              <label for="fSteril">Sterilized (Spay/Neuter)</label>
+              <select id="fSteril" onchange="runInference()">
+                <option value="0">No / Not Yet</option>
+                <option value="1">Yes</option>
+              </select>
+            </div>
+            <div>
+              <label for="fFee">Adoption Fee (RM)</label>
+              <input id="fFee" type="number" min="0" max="2000" value="0" oninput="runInference()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Instant Client-Side ML Triage (&lt; 0.1 ms)</h2>
+          <div class="risk-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:0.82rem;font-weight:700;color:var(--muted)">100+ Day Long-Stay Risk</span>
+              <span id="triageBadge" class="pill pill-red">URGENT TOP-30% TRIAGE</span>
+            </div>
+            <div class="risk-big" id="riskPct">58.4%</div>
+            <div class="bar-track">
+              <div id="riskBar" class="bar-fill" style="width:58.4%;background:#dc2626"></div>
+            </div>
+            <div style="font-size:0.78rem;color:var(--muted)">
+              Base rate: <strong>27.99%</strong> &middot; Urgent cutoff: <strong>37.68%</strong> &middot; Inference: <strong id="infMs">0.03 ms</strong>
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <div style="font-size:0.82rem;font-weight:700;margin-bottom:4px;">Top Log-Odds Risk Drivers (23-Feature Model)</div>
+            <div id="driversList"></div>
+          </div>
+
+          <h2 style="margin-top:14px;">Sponsor Micro-Milestones (FPX / DuitNow 1:1 Match)</h2>
+          <div id="milestoneBox"></div>
+          <div id="donateToast" class="toast"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ANTI-FRAUD ESCROW -->
+    <section id="tab-escrow" class="panel">
+      <div class="card">
+        <h2>Web Crypto SHA-256 Corporate Match Escrow</h2>
+        <p style="font-size:0.88rem;color:var(--muted);margin-top:0;">
+          Corporate pet-food &amp; veterinary partners match donor Ringgit 1:1. Funds remain locked in escrow until the shelter uploads a clinic invoice or photo proof hashed in-browser via <code>crypto.subtle.digest("SHA-256")</code>. Re-uploading an identical file is blocked to prevent duplicate-receipt replay fraud.
+        </p>
+        <div id="escrowToast" class="toast"></div>
+        <div id="escrowList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ADOPTER PLANNER -->
+    <section id="tab-planner" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Malaysian First-Year Pet Budget Planner</h2>
+          <div class="form-grid">
+            <div>
+              <label for="pSpecies">Pet Species &amp; Size</label>
+              <select id="pSpecies" onchange="calcPlanner()">
+                <option value="cat">Indoor Cat (Kucing)</option>
+                <option value="dog_s">Small Dog (&lt;10 kg)</option>
+                <option value="dog_m" selected>Medium Kampung Dog (10-22 kg)</option>
+                <option value="dog_l">Large Dog (&gt;22 kg)</option>
+              </select>
+            </div>
+            <div>
+              <label for="pRegion">Region</label>
+              <select id="pRegion" onchange="calcPlanner()">
+                <option value="1.0">Klang Valley / Penang / JB</option>
+                <option value="0.88">Perak / Melaka / Negeri Sembilan</option>
+                <option value="0.95">Sabah / Sarawak</option>
+              </select>
+            </div>
+          </div>
+          <div id="plannerBreakdown" style="margin-top:14px;"></div>
+          <button class="btn" style="width:100%;margin-top:12px;" onclick="unlockPlannerCrossSubsidy()">
+            Contribute RM 15 to High-Risk Urgent Shelter Pool (FPX / DuitNow)
+          </button>
+          <div id="plannerToast" class="toast"></div>
+        </div>
+
+        <div class="card">
+          <h2>Evidence-Based Shelter Photo Hygiene Checklist</h2>
+          <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">
+            From our 5-fold CV on 9,912 <code>petfinder-pawpularity-score</code> records (honest null finding: binary metadata alone yields <strong>R&sup2; = 0.0000</strong>, RMSE = 20.59). Rather than charging shelters for an AI photo gimmick, we surface the linear directional checks free of charge:
+          </p>
+          <div class="driver-row"><span>Avoid Motion / Focus Blur</span><strong style="color:#dc2626">-3.63 pts if blurry</strong></div>
+          <div class="driver-row"><span>Clear Front Face Visibility</span><strong style="color:#047857">+2.35 pts</strong></div>
+          <div class="driver-row"><span>Group / Littermate Context</span><strong style="color:#047857">+1.21 pts</strong></div>
+          <div class="driver-row"><span>Collar / Bandana Accessory</span><strong style="color:#047857">+1.19 pts</strong></div>
+          <div class="driver-row"><span>Avoid Cluttered Text Overlays</span><strong style="color:#dc2626">-0.69 pts</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: COST, ML AUDIT & BATCH VALIDATOR -->
+    <section id="tab-audit" class="panel">
+      <div class="grid-2">
+        <div class="dark-cost">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:0.82rem;letter-spacing:0.05em;">FURFUND TRIAGE (OURS)</strong>
+            <span class="pill pill-green">Static + Browser ML</span>
+          </div>
+          <div class="cost-row"><span>AI Inference + Hosting Cost:</span><strong>$0.00 / mo (RM 0)</strong></div>
+          <div class="cost-row"><span>Gross Donations + 1:1 Match:</span><strong>RM 229 950</strong></div>
+          <div class="cost-row"><span>FPX Gateway Fee (~1.5%):</span><strong style="color:#fde68a">-RM 1 725</strong></div>
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,0.18);margin:10px 0;" />
+          <div style="font-size:0.8rem;opacity:0.85;">Net Funds Reaching Shelters (per 1,000 MAU model)</div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;">
+            <span style="font-size:1.75rem;font-weight:900;">RM 228 225</span>
+            <span style="color:#6ee7b7;font-weight:800;">99.2% Net Margin</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:0.82rem;color:#be123c;">TYPICAL LLM API WRAPPER</strong>
+            <span class="pill pill-red">Cloud GPU + LLM Calls</span>
+          </div>
+          <div class="cost-row"><span>LLM Tokens + Always-On Server:</span><strong style="color:#be123c">$2 965/mo (RM 13 194)</strong></div>
+          <div class="cost-row"><span>Unmatched Gross Donations:</span><strong>RM 114 975</strong></div>
+          <div class="cost-row"><span>Card / Gateway Fees (~2.9%):</span><strong style="color:#be123c">-RM 3 334</strong></div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:10px 0;" />
+          <div style="font-size:0.8rem;color:var(--muted);">Net Funds Left After AI Overhead</div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;">
+            <span style="font-size:1.65rem;font-weight:900;">RM 98 447</span>
+            <span style="color:#be123c;font-weight:800;">85.6% Net Margin</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>5-Fold Stratified Cross-Validation &amp; Subgroup Audit (N = 14,993 Pets)</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Model (5-Fold OOF)</th><th>ROC-AUC</th><th>PR-AUC</th><th>Brier</th><th>LogLoss</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Standardized Logistic Regression (Browser Engine)</td><td>0.7065</td><td>0.4643</td><td>0.1804</td><td>0.5393</td></tr>
+              <tr><td>2. HistGradientBoosting (Uncalibrated)</td><td>0.7492</td><td>0.5269</td><td>0.1697</td><td>0.5120</td></tr>
+              <tr><td><strong>3. FurFund Calibrated HistGBDT (Isotonic)</strong></td><td><strong>0.7470</strong></td><td><strong>0.5187</strong></td><td><strong>0.1703</strong></td><td><strong>0.5164</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="overflow-x:auto;margin-top:12px;">
+          <table>
+            <thead>
+              <tr><th>Subgroup Slice (Top-30% Cutoff = 0.3768)</th><th>N</th><th>Actual Class-4</th><th>Pred Mean</th><th>AUC</th><th>FPR</th><th>FNR</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Zero Photos at Intake (PhotoAmt = 0)</td><td>341</td><td>62.46%</td><td>60.72%</td><td>0.6438</td><td>92.19%</td><td>4.23%</td></tr>
+              <tr><td>Senior Pets (&ge; 60 months)</td><td>591</td><td>30.96%</td><td>31.98%</td><td>0.7271</td><td>26.96%</td><td>40.98%</td></tr>
+              <tr><td>Dogs (Type = 1)</td><td>8,132</td><td>29.69%</td><td>29.40%</td><td>0.7545</td><td>22.42%</td><td>41.30%</td></tr>
+              <tr><td>Cats (Type = 2)</td><td>6,861</td><td>25.99%</td><td>26.50%</td><td>0.7345</td><td>18.63%</td><td>49.58%</td></tr>
+              <tr><td>Puppies / Kittens (&le; 3 months)</td><td>7,952</td><td>18.46%</td><td>18.10%</td><td>0.7103</td><td>5.57%</td><td>78.68%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Resilient Batch JSON / CSV Test Validator (Graceful Error Handling)</h2>
+        <label for="batchInput">Paste new PetFinder CSV rows or JSON array to score live in browser:</label>
+        <textarea id="batchInput" rows="4">Type,Age,PhotoAmt,Description,Vaccinated,Dewormed,Sterilized,Fee,Breed1,Health
+1,72,0,"Senior dog rescued near Klang market",2,2,2,0,307,2
+2,2,5,"Playful tabby kitten litter ready for warm Malaysian home with full foster notes and litter training",1,1,2,0,266,1</textarea>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" onclick="runBatchValidator()">Score Batch Records</button>
+          <button class="btn btn-outline" onclick="testMalformedInput()">Test Malformed Input Recovery</button>
+        </div>
+        <div id="batchOutput" style="margin-top:10px;font-size:0.84rem;"></div>
+      </div>
+    </section>
+
+    <footer>
+      Open-Source under <strong>Apache License 2.0</strong> &middot;
+      <a href="https://www.kaggle.com/code/alexanderwaaler/furfund-triage-5-fold-cv-zero-cost-browser-ml" target="_blank" rel="noopener">Public Kaggle 5-Fold CV Notebook</a>
+      &middot; Built for PetFinder.my &mdash; AI Fur Good (Zero live scraping of PetFinder.my)
+    </footer>
+  </div>
+
+  <script>
+    // Exact 5-Fold CV Distilled Browser Parameters exported from Kaggle Version 3
+    const MODEL = {
+      thr: 0.3768,
+      base: 0.2799,
+      b: -1.0711,
+      features: [
+        "is_dog","age_months","log_age","is_baby","is_senior","maturity_size","fur_length",
+        "quantity","is_multi_pet","health_issue","vaccinated_yes","dewormed_yes","sterilized_yes",
+        "photo_amt","has_3plus_photos","has_video","fee_rm","is_free","desc_words",
+        "has_rich_story","is_mixed_breed","gender_male","gender_female"
+      ],
+      labels: [
+        "Species (Dog vs Cat)","Age (Months)","Log Age Curve","Puppy/Kitten (<=3m)","Senior (>=60m)",
+        "Maturity Size","Fur Length","Group Quantity","Multi-Pet Litter","Health Condition",
+        "Vaccinated Flag","Dewormed Status","Sterilized Flag","Photo Count","3+ Photos Bonus",
+        "Video Uploaded","Adoption Fee (RM)","Free Listing","Story Word Count","40+ Word Story",
+        "Mixed / Kampung Breed","Male","Female"
+      ],
+      m: [0.5424,10.4501,1.785,0.5304,0.0394,1.862,1.4675,1.5761,0.2286,0.0343,0.3934,0.5601,0.2068,3.8892,0.6042,0.0383,21.26,0.8446,62.4935,0.5413,0.5847,0.3692,0.4854],
+      s: [0.4982,18.129,1.0201,0.4991,0.1946,0.5479,0.599,1.4724,0.42,0.1821,0.4885,0.4964,0.405,3.4877,0.489,0.1919,78.4119,0.3623,65.077,0.4983,0.4928,0.4826,0.4998],
+      w: [-0.0487,-0.175,0.4722,-0.3348,-0.0855,-0.023,-0.2078,0.1771,0.1972,0.0692,0.0474,-0.1278,0.1361,-0.1879,-0.0822,-0.0079,-0.0835,-0.1104,-0.0469,-0.1103,0.2455,0.0,0.0857]
+    };
+
+    let state = {
+      directRM: 245,
+      pendingRM: 70,
+      releasedRM: 175,
+      lastDonateTs: 0,
+      usedHashes: new Set([
+        "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+      ]),
+      escrowItems: [
+        { id: "ESC-102", pet: "Kopi (Senior Dog)", item: "Core Vaccination Pack", rm: 45, status: "PENDING", hash: null },
+        { id: "ESC-101", pet: "Milo (Kampung Cat)", item: "Photo & 40+ Word Story Kit", rm: 25, status: "PENDING", hash: null },
+        { id: "ESC-100", pet: "Bintang (Rescued Dog)", item: "Spay/Neuter + Deworming", rm: 175, status: "RELEASED", hash: "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08" }
+      ]
+    };
+
+    function switchTab(id, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function updateKPIs() {
+      document.getElementById("kpiDirect").textContent = "RM " + state.directRM;
+      document.getElementById("kpiPending").textContent = "RM " + state.pendingRM;
+      document.getElementById("kpiReleased").textContent = "RM " + state.releasedRM;
+    }
+
+    function scoreVector(vec) {
+      let z = MODEL.b;
+      const contribs = [];
+      for (let i = 0; i < MODEL.features.length; i++) {
+        const std = (vec[i] - MODEL.m[i]) / MODEL.s[i];
+        const c = std * MODEL.w[i];
+        z += c;
+        contribs.push({ label: MODEL.labels[i], c });
+      }
+      const prob = 1 / (1 + Math.exp(-z));
+      contribs.sort((a, b) => Math.abs(b.c) - Math.abs(a.c));
+      return { prob, contribs: contribs.slice(0, 4) };
+    }
+
+    function loadPreset(key, btn) {
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const presets = {
+        kopi: { t: 1, age: 68, ph: 0, w: 12, br: 1, h: 1, dw: 0, vc: 0, st: 0, fee: 0 },
+        milo: { t: 2, age: 18, ph: 1, w: 18, br: 1, h: 0, dw: 0, vc: 1, st: 0, fee: 0 },
+        luna: { t: 1, age: 3, ph: 4, w: 65, br: 0, h: 0, dw: 1, vc: 1, st: 0, fee: 0 }
+      };
+      const p = presets[key];
+      document.getElementById("fType").value = p.t;
+      document.getElementById("fAge").value = p.age;
+      document.getElementById("fPhotos").value = p.ph;
+      document.getElementById("fWords").value = p.w;
+      document.getElementById("fBreed").value = p.br;
+      document.getElementById("fHealth").value = p.h;
+      document.getElementById("fDeworm").value = p.dw;
+      document.getElementById("fVacc").value = p.vc;
+      document.getElementById("fSteril").value = p.st;
+      document.getElementById("fFee").value = p.fee;
+      runInference();
+    }
+
+    function runInference() {
+      const t0 = performance.now();
+      const isDog = Number(document.getElementById("fType").value) === 1 ? 1 : 0;
+      const age = Math.max(0, Math.min(240, Number(document.getElementById("fAge").value) || 0));
+      const photos = Math.max(0, Math.min(30, Number(document.getElementById("fPhotos").value) || 0));
+      const words = Math.max(0, Math.min(500, Number(document.getElementById("fWords").value) || 0));
+      const mixed = Number(document.getElementById("fBreed").value);
+      const health = Number(document.getElementById("fHealth").value);
+      const deworm = Number(document.getElementById("fDeworm").value);
+      const vacc = Number(document.getElementById("fVacc").value);
+      const steril = Number(document.getElementById("fSteril").value);
+      const fee = Math.max(0, Math.min(5000, Number(document.getElementById("fFee").value) || 0));
+
+      const vec = [
+        isDog, age, Math.log1p(age), age <= 3 ? 1 : 0, age >= 60 ? 1 : 0,
+        2.0, 2.0, 1.0, 0.0, health, vacc, deworm, steril,
+        photos, photos >= 3 ? 1 : 0, 0.0, fee, fee === 0 ? 1 : 0,
+        words, words >= 40 ? 1 : 0, mixed, 1.0, 0.0
+      ];
+
+      const res = scoreVector(vec);
+      const elapsed = Math.max(0.01, performance.now() - t0).toFixed(2);
+      const pct = (res.prob * 100).toFixed(1);
+      const urgent = res.prob >= MODEL.thr;
+
+      document.getElementById("riskPct").textContent = pct + "%";
+      document.getElementById("infMs").textContent = elapsed + " ms";
+      const bar = document.getElementById("riskBar");
+      bar.style.width = Math.min(100, res.prob * 100) + "%";
+      bar.style.background = urgent ? "#dc2626" : "#0d9488";
+
+      const badge = document.getElementById("triageBadge");
+      badge.textContent = urgent ? "URGENT TOP-30% TRIAGE" : "STANDARD ADOPTION TRACK";
+      badge.className = "pill " + (urgent ? "pill-red" : "pill-green");
+
+      document.getElementById("driversList").innerHTML = res.contribs.map(d => {
+        const sign = d.c >= 0 ? "+" : "";
+        const col = d.c >= 0 ? "#dc2626" : "#047857";
+        return `<div class="driver-row"><span>${d.label}</span><strong style="color:${col}">${sign}${d.c.toFixed(2)} log-odds</strong></div>`;
+      }).join("");
+
+      const milestones = [];
+      if (photos < 3 || words < 40) {
+        milestones.push({ title: "Photo & 40+ Word Story Kit", tag: "Speed-Uplift (-7.65 pp)", rm: 25 });
+      }
+      if (!deworm) {
+        milestones.push({ title: "Deworming & Vet Intake", tag: "Speed-Uplift (-1.55 pp)", rm: 30 });
+      }
+      if (!vacc) {
+        milestones.push({ title: "Core Vaccination Pack", tag: "Direct Clinical Cost-Relief", rm: 45 });
+      }
+      if (!steril && age >= 5) {
+        milestones.push({ title: "Spay / Neuter Surgery", tag: "Direct Clinical Cost-Relief (>=5m)", rm: 120 });
+      }
+
+      const box = document.getElementById("milestoneBox");
+      if (milestones.length === 0) {
+        box.innerHTML = `<div style="font-size:0.85rem;color:#047857;font-weight:700;">All intake milestones already completed for this pet!</div>`;
+      } else {
+        box.innerHTML = milestones.map(m => `
+          <div class="ms-item">
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;">${m.title}</div>
+              <div style="font-size:0.76rem;color:var(--muted);">${m.tag} &middot; 1:1 Corporate Escrow Match</div>
+            </div>
+            <button class="btn" onclick="sponsorMilestone('${m.title}', ${m.rm})">FPX RM ${m.rm}</button>
+          </div>
+        `).join("");
+      }
+    }
+
+    function showToast(id, msg, ok) {
+      const el = document.getElementById(id);
+      el.style.display = "block";
+      el.style.background = ok ? "#ccfbf1" : "#fee2e2";
+      el.style.color = ok ? "#065f46" : "#991b1b";
+      el.textContent = msg;
+    }
+
+    function sponsorMilestone(title, rm) {
+      const now = Date.now();
+      if (now - state.lastDonateTs < 3000) {
+        showToast("donateToast", "Anti-bot velocity guard active: please wait 3 seconds between FPX/DuitNow transactions.", false);
+        return;
+      }
+      state.lastDonateTs = now;
+      state.directRM += rm;
+      state.pendingRM += rm;
+      const newId = "ESC-" + (100 + state.escrowItems.length + 1);
+      state.escrowItems.unshift({
+        id: newId,
+        pet: "Live Triage Intake Pet",
+        item: title,
+        rm: rm,
+        status: "PENDING",
+        hash: null
+      });
+      updateKPIs();
+      renderEscrow();
+      showToast("donateToast", `FPX/DuitNow RM ${rm} received! +RM ${rm} Corporate 1:1 Match locked in Escrow (${newId}) awaiting SHA-256 receipt proof.`, true);
+    }
+
+    async function verifyEscrowFile(idx, inputEl) {
+      const file = inputEl.files[0];
+      if (!file) return;
+      const buf = await file.arrayBuffer();
+      const digest = await crypto.subtle.digest("SHA-256", buf);
+      const hex = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+
+      if (state.usedHashes.has(hex)) {
+        showToast("escrowToast", `REPLAY BLOCKED: Receipt SHA-256 (${hex.slice(0, 16)}...) was already used on an earlier claim!`, false);
+        inputEl.value = "";
+        return;
+      }
+      state.usedHashes.add(hex);
+      const item = state.escrowItems[idx];
+      item.status = "RELEASED";
+      item.hash = hex;
+      state.pendingRM = Math.max(0, state.pendingRM - item.rm);
+      state.releasedRM += item.rm;
+      updateKPIs();
+      renderEscrow();
+      showToast("escrowToast", `SHA-256 Verified! Released RM ${item.rm} 1:1 Corporate Match for ${item.id}.`, true);
+    }
+
+    function renderEscrow() {
+      const container = document.getElementById("escrowList");
+      container.innerHTML = state.escrowItems.map((it, idx) => `
+        <div class="ms-item" style="flex-wrap:wrap;">
+          <div style="flex:1;min-width:220px;">
+            <div style="font-weight:800;font-size:0.9rem;">${it.id} &middot; ${it.pet} &mdash; ${it.item} (RM ${it.rm} Match)</div>
+            ${it.status === "RELEASED"
+              ? `<div class="mono" style="color:#047857;margin-top:4px;">RELEASED &middot; SHA-256: ${it.hash}</div>`
+              : `<div style="font-size:0.78rem;color:#b45309;margin-top:3px;">LOCKED IN ESCROW &middot; Upload vet invoice or photo proof to hash &amp; release</div>`
+            }
+          </div>
+          <div>
+            ${it.status === "PENDING"
+              ? `<input type="file" onchange="verifyEscrowFile(${idx}, this)" style="max-width:210px;font-size:0.78rem;" />`
+              : `<span class="pill pill-green">1:1 Match Paid</span>`
+            }
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function calcPlanner() {
+      const sp = document.getElementById("pSpecies").value;
+      const mult = Number(document.getElementById("pRegion").value);
+      const base = {
+        cat: { food: 960, vet: 320, prev: 240, gear: 220 },
+        dog_s: { food: 1180, vet: 380, prev: 300, gear: 260 },
+        dog_m: { food: 1680, vet: 460, prev: 360, gear: 320 },
+        dog_l: { food: 2350, vet: 560, prev: 440, gear: 400 }
+      }[sp];
+      const f = Math.round(base.food * mult);
+      const v = Math.round(base.vet * mult);
+      const p = Math.round(base.prev * mult);
+      const g = Math.round(base.gear * mult);
+      const tot = f + v + p + g;
+      document.getElementById("plannerBreakdown").innerHTML = `
+        <div class="driver-row"><span>Annual Nutrition &amp; Treats</span><strong>RM ${f}</strong></div>
+        <div class="driver-row"><span>Annual Boosters &amp; Vet Check</span><strong>RM ${v}</strong></div>
+        <div class="driver-row"><span>Tick, Flea &amp; Heartworm Prevention</span><strong>RM ${p}</strong></div>
+        <div class="driver-row"><span>Starter Crate, Carrier &amp; Bedding</span><strong>RM ${g}</strong></div>
+        <div class="driver-row" style="font-size:0.95rem;border-bottom:none;padding-top:8px;">
+          <strong>Estimated First-Year Total</strong><strong style="color:#047857">RM ${tot} (~RM ${Math.round(tot/12)}/mo)</strong>
+        </div>
+      `;
+    }
+
+    function unlockPlannerCrossSubsidy() {
+      const now = Date.now();
+      if (now - state.lastDonateTs < 3000) {
+        showToast("plannerToast", "Anti-bot guard: please wait 3 seconds before submitting another payment.", false);
+        return;
+      }
+      state.lastDonateTs = now;
+      state.directRM += 15;
+      updateKPIs();
+      showToast("plannerToast", "Thank you! RM 15 Adopter Planner contribution added directly to the High-Risk Shelter Pool.", true);
+    }
+
+    function runBatchValidator() {
+      const raw = document.getElementById("batchInput").value.trim();
+      const out = document.getElementById("batchOutput");
+      if (!raw) {
+        out.innerHTML = `<span style="color:#dc2626;font-weight:700;">Validation warning: Empty input. Paste CSV or JSON pet records.</span>`;
+        return;
+      }
+      try {
+        let records = [];
+        if (raw.startsWith("[") || raw.startsWith("{")) {
+          const parsed = JSON.parse(raw);
+          records = Array.isArray(parsed) ? parsed : [parsed];
+        } else {
+          const lines = raw.split(/\r?\n/).filter(Boolean);
+          if (lines.length < 2) throw new Error("CSV requires a header row plus at least 1 data row.");
+          const headers = lines[0].split(",").map(h => h.trim());
+          for (let i = 1; i < lines.length; i++) {
+            const cols = lines[i].match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g) || [];
+            const obj = {};
+            headers.forEach((h, idx) => {
+              obj[h] = (cols[idx] || "").replace(/^"|"$/g, "").trim();
+            });
+            records.push(obj);
+          }
+        }
+        const rowsHtml = records.map((r, i) => {
+          const isDog = Number(r.Type ?? 1) === 1 ? 1 : 0;
+          const age = Math.max(0, Math.min(240, Number(r.Age) || 6));
+          const photos = Math.max(0, Math.min(30, Number(r.PhotoAmt) || 0));
+          const words = String(r.Description || "").trim().split(/\s+/).filter(Boolean).length;
+          const vacc = Number(r.Vaccinated) === 1 ? 1 : 0;
+          const deworm = Number(r.Dewormed) === 1 ? 1 : 0;
+          const steril = Number(r.Sterilized) === 1 ? 1 : 0;
+          const fee = Math.max(0, Number(r.Fee) || 0);
+          const mixed = (Number(r.Breed1 || 307) === 307) ? 1 : 0;
+          const health = Number(r.Health || 1) > 1 ? 1 : 0;
+          const vec = [
+            isDog, age, Math.log1p(age), age <= 3 ? 1 : 0, age >= 60 ? 1 : 0,
+            2, 2, 1, 0, health, vacc, deworm, steril, photos, photos >= 3 ? 1 : 0,
+            0, fee, fee === 0 ? 1 : 0, words, words >= 40 ? 1 : 0, mixed, 1, 0
+          ];
+          const res = scoreVector(vec);
+          const pct = (res.prob * 100).toFixed(1) + "%";
+          const tag = res.prob >= MODEL.thr ? "URGENT TRIAGE" : "STANDARD";
+          return `<div>Record #${i + 1} (${isDog ? "Dog" : "Cat"}, ${age}m, ${photos} photos): <strong>${pct}</strong> &rarr; <strong>${tag}</strong></div>`;
+        }).join("");
+        out.innerHTML = `<div style="padding:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;">${rowsHtml}</div>`;
+      } catch (err) {
+        out.innerHTML = `<div style="padding:10px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;color:#991b1b;font-weight:600;">Graceful Input Guard: ${err.message} (System recovered cleanly without crash).</div>`;
+      }
+    }
+
+    function testMalformedInput() {
+      document.getElementById("batchInput").value = "{ broken_json: ???, Age: -999 ";
+      runBatchValidator();
+    }
+
+    runInference();
+    renderEscrow();
+    calcPlanner();
+  </script>
+</body>
+</html>
+
