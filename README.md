@@ -4,7 +4,7 @@
 
 * **Live Web Application:** [https://alexdengode.github.io/furfund-triage/](https://alexdengode.github.io/furfund-triage/)
 * **Reproducible 5-Fold Stratified CV Notebook:** [Kaggle Notebook — FurFund Triage (Apache 2.0)](https://www.kaggle.com/code/alexanderwaaler/furfund-triage-5-fold-cv-zero-cost-browser-ml)
-* **Demo Video:** [YouTube Walkthrough](https://youtu.be/dlhaGThLf18)
+* **Demo Video:** [YouTube Walkthrough](https://youtu.be/gY9Yk1zBicg)
 * **Author:** Alexander Waaler
 * **License:** Apache License 2.0
 
