@@ -1,31 +1,44 @@
-# FurFund Triage
+# FurFund Triage (v3.1)
 
-**Zero-API-Cost Browser ML & Web Crypto SHA-256 Corporate-Match Cockpit for Malaysian Animal Shelters**
+**Zero-API-Cost Browser ML, Exact 0/1 Knapsack Triage & Chained Web Crypto SHA-256 Corporate-Match Platform for Malaysian Animal Shelters**
 
 * **Live Web Application:** [https://alexdengode.github.io/furfund-triage/](https://alexdengode.github.io/furfund-triage/)
-* **Reproducible 5-Fold Stratified CV Notebook:** [Kaggle Notebook (Apache 2.0)](https://www.kaggle.com/code/alexanderwaaler/furfund-triage-5-fold-cv-zero-cost-browser-ml)
+* **Reproducible 5-Fold Stratified CV Notebook:** [Kaggle Notebook — FurFund Triage (Apache 2.0)](https://www.kaggle.com/code/alexanderwaaler/furfund-triage-5-fold-cv-zero-cost-browser-ml)
+* **Demo Video:** [YouTube Walkthrough](https://youtu.be/dlhaGThLf18)
 * **Author:** Alexander Waaler
 * **License:** Apache License 2.0
 
+---
+
 ## Overview
-Built for **PetFinder.my — AI Fur Good**, **FurFund Triage** pairs an embedded 23-feature standardized intake triage engine (`< 5 KB` client-side weights inside a zero-dependency single-file Dark Cockpit web app) with Malaysian Ringgit (RM) micro-milestones and local Web Crypto (`SHA-256`) receipt verification.
 
-All machine learning inference and receipt hashing execute directly in the user's browser at **$0.00/month in AI API or static web hosting overhead**, preserving **~99.2% modeled net allocation** (`RM 20,686/mo` per 1,000 MAU under illustrative FPX / DuitNow and 1:1 corporate match assumptions) compared with `~81.7%` for a conventional cloud-hosted LLM wrapper.
+Built for the **PetFinder.my — AI Fur Good** hackathon on Kaggle, **FurFund Triage** turns offline cross-validated adoption-delay predictions into concrete micro-sponsorships and fraud-resistant 1:1 corporate matching—at **$0.00/month in AI inference and static hosting costs**.
 
-## Core Capabilities
-1. **Sub-0.1 ms Client-Side Intake Triage & Counterfactual Uplift:** Scores newly admitted Malaysian dogs (*Anjing*) and cats (*Kucing*) offline to flag Priority Top-30% 100+ day stay risk (`AdoptionSpeed == 4`, probability cutoff `0.3768`), displaying grouped log-odds contributions and a 1-click `+4 Photos & 60-Word Bio` simulation.
-2. **Evidence-Aligned MYR (RM) Micro-Milestones:** Separates empirical speed-uplift milestones (*Photo & 40+ Word Rescue Story Kit* at RM 25; *Deworming & Parasite Intake Care* at RM 30) from direct clinical cost-relief vouchers (*Core Vaccination* at RM 45; *Spay/Neuter* at RM 120).
-3. **Web Crypto SHA-256 Corporate Match Escrow:** Locks 1:1 corporate sponsor matching funds until a clinic invoice or photo proof is hashed locally via `crypto.subtle.digest("SHA-256")`, blocking duplicate-receipt replay submissions alongside a 3-second transaction velocity guard.
-4. **Malaysian First-Year Care Estimator & Honest Photo Guide:** Regionalized adopter budgeting across Klang Valley/Penang/JB, Perak/Melaka/Negeri Sembilan, and Sabah/Sarawak with optional RM 15 cross-subsidy routing, paired with transparent reporting of the `petfinder-pawpularity-score` binary-tag null result (`R² = 0.0000`).
-5. **Interactive 25-Second Guided Jury Tour & Fault-Tolerant Batch Validator:** Built-in automated walkthrough plus client-side CSV/JSON batch triage with graceful recovery on malformed inputs.
+Across `N = 14,993` official Malaysian PetFinder.my intake profiles, **27.99%** of listed dogs and cats wait over 100 days for adoption (`AdoptionSpeed = 4`), while **0-photo profiles (`N = 341`) suffer a 62.46% long-stay rate**. Instead of burning donor money on paid cloud LLM APIs, FurFund Triage runs a distilled `Float64Array` dot-product engine directly inside the user's browser in **<0.05 ms**.
 
-## 5-Fold Stratified Cross-Validation Summary (`N = 14,993`, `seed = 20261225`)
+---
 
-| Pipeline (5-Fold Stratified OOF) | ROC-AUC | PR-AUC | Brier Score | LogLoss | Role |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **1. Standardized Logistic Regression** | 0.7065 | 0.4643 | 0.1804 | 0.5393 | Embedded `< 5 KB` browser engine (`$0/mo`) |
-| **2. HistGradientBoosting (Raw)** | 0.7492 | 0.5269 | 0.1697 | 0.5120 | Non-linear benchmark & uplift audit |
-| **3. Calibrated HistGBDT (Isotonic)** | **0.7470** | **0.5187** | **0.1703** | **0.5164** | Probability calibration & `0.3768` cutoff |
+## 5 Core Modules in v3.1
 
-## Data Ethics & Reproducibility
-All modeling was performed offline strictly on official Kaggle competition datasets (`petfinder-adoption-prediction` and `petfinder-pawpularity-score`), with zero live scraping or querying of PetFinder.my production servers.
+1. **Check Pet Risk & Sponsor Care (Tab 1):**
+   * Authentic Malaysian shelter breeds (*Malaysian Kampung Dog*, *Telomian Mix*, *Kucing Kampung*, *Shih Tzu*, *Persian*, etc.) and body weight (`kg` mapped to PetFinder `MaturitySize`).
+   * Additive log-odds feature attribution, 95% bootstrap confidence interval, counterfactual photo/story uplift simulation (`-7.65 pp` observational OOF risk drop), weight-dosed MYR micro-milestones, and 1-click **English + Bahasa Malaysia** WhatsApp/Instagram appeal cards.
+2. **Batch CSV Intake & Exact 0/1 Multiple-Choice Knapsack DP (Tab 2):**
+   * Scores multi-pet shelter CSV queues in `<0.2 ms` with a graceful input guard that isolates corrupted rows and clamps out-of-range ages/weights without crashing.
+   * Exact Dynamic Programming Multiple-Choice Knapsack solver allocates a limited daily Ringgit triage pool across waiting animals to maximize total expected 100+ day stays prevented.
+3. **1:1 Corporate Match Escrow — Chained SHA-256 & Anti-Bot PoW (Tab 3):**
+   * Client-side 10-bit Proof-of-Work deters automated bot farms at $0 CAPTCHA cost.
+   * Local `crypto.subtle.digest("SHA-256")` hashes clinic invoices/photo proofs in the browser, chains payouts (`SHA256(prevBlock || fileHash || RM)`), blocks duplicate receipt replays, and exports CSR audit CSVs.
+4. **Weight-Adjusted Malaysian Adopter Budget & 12-Month Vet Plan (Tab 4):**
+   * Metabolic `kg`-scaled nutrition and parasite dosing across **8 Malaysian regions** (*Klang Valley, Penang, Johor Bahru, Perak, Melaka, Negeri Sembilan, Sabah, Sarawak*) with an optional `+RM 15` cross-subsidy into the Urgent Triage Pool.
+5. **5-Fold Stratified CV Audit & MAU Operating Margin Simulator (Tab 5):**
+   * Documents `0.7470` 5-fold OOF ROC-AUC (Isotonic-calibrated HistGBDT), inline SVG calibration/lift chart (`2.21x` top-decile lift), explicit False Positive / False Negative & survivor-confounding audit, and interactive 500–25,000 MAU simulator (~99.2% modeled net funds reaching shelters).
+   * Optional **$0 Browser Voice Guide** (`window.speechSynthesis`) with live captions.
+
+---
+
+## Repository Structure
+
+* `index.html` — Self-contained zero-dependency web application (HTML5 + CSS3 + ES6 JavaScript, `<80 KB`).
+* `README.md` — Architecture, 5-fold CV validation summary, and deployment guide.
+* `LICENSE` — Apache-2.0 open-source license.
